@@ -45,7 +45,6 @@ $$
 
 $$
 H_0: \mu\space{=}\space{\mu_0} \space\space vs \space\space H_1: \mu\space{>}\space{\mu_0} 
-$$
-H0: El el play delay de la versión actualizada es menor o igual al de la versión anterior.
+$$ H0: El el play delay de la versión actualizada es menor o igual al de la versión anterior.
 
 H1: El play delay de la versión actualizada es mayor al de la versión anterior.
