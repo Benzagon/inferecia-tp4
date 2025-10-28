@@ -9,8 +9,8 @@ datos_historicos <- read.csv("datos_historicos.csv")$play.delay
 media_hist <- mean(datos_historicos)
 var_hist <- sd(datos_historicos)^2
 
-c("Media histórica (muestral): ", media_hist)
-c("Varianza histórica (muestral): ", var_hist)
+cat("Media histórica (muestral): ", media_hist)
+cat("\nVarianza histórica (muestral): ", var_hist)
 
 ```
 
@@ -23,7 +23,7 @@ y <- dnorm(x, mean = media_hist, sd = sqrt(var_hist))
 lines(x, y, lwd = 2, col = "blue")
 ```
 
-## Ejercicio 2. (PREGUNTAR SI ESTÁ BIEN ASÍ)
+## Ejercicio 2. (EN SLIDE AGREGAR DATOS DE VARIABLES)
 
 Tomamos como estimador de mu el promedio de las x:
 
@@ -34,17 +34,45 @@ $$
 ```{r}
 datos_nueva_version = read.csv("datos_nueva_version.csv")$play.delay
 mu_est <- mean(datos_nueva_version)
-c("Mu observado:", mu_est)
+cat("Mu observado:", mu_est)
 ```
 
-## Ejercicio 3. (preguntar si está bien \<=)
+## Ejercicio 3.
 
-$$
-H_0: \mu\space{\leq}\space{\mu_0} \space\space vs \space\space H_1: \mu\space{>}\space{\mu_0} 
-$$
+### 3.a
 
 $$
 H_0: \mu\space{=}\space{\mu_0} \space\space vs \space\space H_1: \mu\space{>}\space{\mu_0} 
-$$ H0: El el play delay de la versión actualizada es menor o igual al de la versión anterior.
+$$
+
+H0: El el play delay de la versión actualizada es menor o igual al de la versión anterior.
 
 H1: El play delay de la versión actualizada es mayor al de la versión anterior.
+
+### 3.b
+
+Definimos el estadístico:
+
+$$
+T = \frac{\overline{X}_{n}-{\mu_0}}{\sqrt{\sigma_0^2/n}}\sim\mathcal{N}(0,1)\space\space\underline{bajo\space H_0}
+$$
+
+Como queremos un test nivel 0.05, buscamos $q \in \mathbb{R}\space/$
+
+$$
+\mathbb{P}(Rechazar\space H_0\space |\space H_0\space es\space V) = 0.05 \Leftrightarrow \\
+\mathbb{P}(T >q\space|\space H_0\space es\space V) = 0.05
+\Leftrightarrow \\
+\mathbb{P}(Z >q) = 0.05
+\Leftrightarrow \\
+q = z_{0.05}
+\Leftrightarrow q = 1.645
+$$
+
+Con $Z\sim\mathcal{N}(0,1)$
+
+Luego RR:
+
+$$
+\mathcal{R}=\{T>1.645\}
+$$
