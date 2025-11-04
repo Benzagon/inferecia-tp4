@@ -1,4 +1,4 @@
-## Ejercicio 1.
+## Ejercicio 1
 
 1.a
 
@@ -14,16 +14,20 @@ cat("\nVarianza histórica (muestral): ", var_hist)
 
 ```
 
-1.b REVISAR BINES
+1.b **REVISAR BINES**
 
 ```{r}
-hist(datos_historicos, freq = FALSE)
+hist(datos_historicos, 
+     freq = FALSE,
+     col = "cadetblue2",
+     border = "black",
+     breaks = 20)
 x <- seq(min(datos_historicos), max(datos_historicos))
 y <- dnorm(x, mean = media_hist, sd = sqrt(var_hist))
-lines(x, y, lwd = 2, col = "blue")
+lines(x, y, lwd = 2, col = "red")
 ```
 
-## Ejercicio 2. (EN SLIDE AGREGAR DATOS DE VARIABLES)
+## Ejercicio 2 (EN SLIDE AGREGAR DATOS DE VARIABLES)
 
 Tomamos como estimador de mu el promedio de las x:
 
@@ -54,10 +58,11 @@ H1: El play delay de la versión actualizada es mayor al de la versión anterior
 Definimos el estadístico:
 
 $$
-T = \frac{\overline{X}_{n}-{\mu_0}}{\sqrt{\sigma_0^2/n}}\sim\mathcal{N}(0,1)\space\space\underline{bajo\space H_0}
+T = \frac{\overline{X}_{n}-{\mu_0}}{\sqrt{\sigma_0^2/n}}\sim\mathcal{N}(0,1)\space\space\underline{bajo\space H_0} \\
+T = \frac{\overline{X}_{n}-{41.98465}}{\sqrt{52.43/200}}\sim\mathcal{N}(0,1)\space\space\underline{bajo\space H_0}
 $$
 
-Como queremos un test nivel 0.05, buscamos $q \in \mathbb{R}\space/$
+Queremos un test nivel 0.05, por lo que buscamos $q \in \mathbb{R}\space/$
 
 $$
 \mathbb{P}(Rechazar\space H_0\space |\space H_0\space es\space V) = 0.05 \Leftrightarrow \\
@@ -66,13 +71,180 @@ $$
 \mathbb{P}(Z >q) = 0.05
 \Leftrightarrow \\
 q = z_{0.05}
-\Leftrightarrow q = 1.645
 $$
 
-Con $Z\sim\mathcal{N}(0,1)$
+```{r}
+qnorm(p=(1 - 0.05), mean = 0, sd = 1)
+```
 
-Luego RR:
+Así $q=1.645$ Con $Z\sim\mathcal{N}(0,1)$
+
+Luego Región de Rechazo:
 
 $$
 \mathcal{R}=\{T>1.645\}
 $$
+
+## Ejercicio 4 (preguntar si está bien formulado)
+
+### 4.a
+
+Calculamos el T observado de la muestra
+
+```{r}
+x_raya_obs <- mean(datos_nueva_version)
+t_obs <- (x_raya_obs - media_hist) / sqrt(var_hist/200)
+cat("Estadístico T observado:", t_obs)
+```
+
+Así $T_{obs} = 1.962522$
+
+$$
+T_{obs} >1.645
+\implies \text{Rechazo }H_0
+$$
+
+Luego como el T observado está en la región de rechazo podemos decir con confianza de nivel 0.95 que el play delay de la versión actualizada es **superior** al de la versión anterior, por lo que deberíamos mandar el código a revisión.
+
+### 4.b
+
+Ahora, queremos un test nivel 0.01. El estadítico T no depende del nivel, por lo que se mantiene
+
+$$
+T = \frac{\overline{X}_{n}-{\mu_0}}{\sqrt{\sigma_0^2/n}}\sim\mathcal{N}(0,1)\space\space\underline{bajo\space H_0}
+$$
+
+Luego buscamos un $q \in \mathbb{R}\space/$
+
+$$
+\mathbb{P}(Rechazar\space H_0\space |\space H_0\space es\space V) = 0.01 \Leftrightarrow \\
+\mathbb{P}(T >q\space|\space H_0\space es\space V) = 0.01
+\Leftrightarrow \\
+\mathbb{P}(Z >q) = 0.01
+\Leftrightarrow \\
+q = z_{0.01}
+$$
+
+```{r}
+qnorm(p=(1 - 0.01), mean = 0, sd = 1)
+```
+
+Así $q=2.326$ Con $Z\sim\mathcal{N}(0,1)$
+
+Luego nueva Región de Rechazo:
+
+$$ \mathcal{R'}=\{T>2.326\} $$
+
+En este caso:
+
+$$
+T_{obs} <2.326
+\implies \text{No Rechazo }H_0
+$$
+
+Comparando las regiones de rechazo podemos ver que R' es más exigente R, requiriendo un T más alto para rechazar la hipótesis nula.
+
+Podemos decir que mientrás menor sea el alpha, necesitaremos evidencia más significativa de que el play delay efectivamente aumentó para rechazar H0 y mandar el código a revisión.
+
+Por el contrario, mientrás mayor sea el alpha, necesitaremos evidencia menos significativa de que el play delay efectivamente aumentó para rechazar H0 y mandar el código a revisión.
+
+### 4.c
+
+Dado un $\alpha$ cualquiera:
+
+$$
+\mathbb{P}(Rechazar\space H_0\space |\space H_0\space es\space V) = \alpha \Leftrightarrow \\
+\mathbb{P}(T >q\space|\space H_0\space es\space V) = \alpha
+\Leftrightarrow \\
+\mathbb{P}(Z >q) = \alpha
+\Leftrightarrow \\
+q = z_{\alpha} \\
+\text{Luego, } \mathcal{R}=\{T>z_{\alpha}\}
+$$
+
+```{r}
+z_alpha <- function (alpha) {
+  return(qnorm(p=(1-alpha), mean = 0, sd = 1))
+}
+
+alphas <- seq(from = 0.01, to = 0.1, by = 0.01)
+rechazo_mas_chico <- alphas[length(alphas)]
+for(alpha in alphas){
+  rechazo <- t_obs > z_alpha(alpha)
+  if(rechazo) {
+    cat("A nivel", alpha, "rechazo H0\n")
+    if(alpha < rechazo_mas_chico) {rechazo_mas_chico <- alpha}
+  }else {
+    cat("A nivel", alpha, "NO rechazo H0\n")
+  }
+}
+
+cat("\nEl menor alpha para el cual rechazo H0 es:", rechazo_mas_chico)
+```
+
+Luego el $\alpha'$ más chico del vector para el cuál se rechaza H0 es 0.03.
+
+### 4.d
+
+```{r}
+alphas_zoomin <- seq(from = 0.02, to = 0.03, by = 0.001)
+rechazo_mas_chico <- alphas_zoomin[length(alphas_zoomin)]
+for(alpha in alphas_zoomin){
+  rechazo <- t_obs > z_alpha(alpha)
+  if(rechazo) {
+    cat("A nivel", alpha, "rechazo H0\n")
+    if(alpha < rechazo_mas_chico) {rechazo_mas_chico <- alpha}
+  }else {
+    cat("A nivel", alpha, "NO rechazo H0\n")
+  }
+}
+
+cat("\nEl menor alpha para el cual rechazo H0 es:", rechazo_mas_chico)
+```
+
+Luego el $\alpha'$ más chico del vector para el cuál se rechaza H0 es 0.025.
+
+## Ejercicio 5
+
+### 5.a
+
+```{r}
+set.seed(7) # Grupo G
+datos_sim <- rnorm(n = 200, mean = media_hist, sd = sqrt(var_hist))
+
+# Calculamos T observado
+x_raya_obs <- mean(datos_sim)
+t_obs <- (x_raya_obs - media_hist) / sqrt(var_hist/200)
+cat("Estadístico T observado:", t_obs)
+```
+
+Región de Rechazo de nivel 0.05 era:
+
+$$ 
+\mathcal{R}=\{T>1.645\} \\
+T_{obs} =1.903 \\
+T_{obs} > 1.645 \Rightarrow \text{Rechazo }H_0
+$$
+
+En este caso estamos cometiendo el error de tipo 1, ya que estamos rechazando H0 cuando efectivamente era verdadera.
+
+Es decir, estamos enviando a revisar el código cuando realmente funcionaba bien.
+
+### 5.b
+
+```{r}
+set.seed(7) # Grupo G
+R <- 10000
+rechazados <- rep(0,R)
+for(i in seq(R)){
+  muestra <- rnorm(n = 200, mean = media_hist, sd = sqrt(var_hist))
+  x_raya_obs <- mean(muestra)
+  t_obs <- (x_raya_obs - media_hist) / sqrt(var_hist/200)
+  rechazados[i] <- t_obs > 1.645
+}
+
+porc_rechazado <- mean(rechazados) * 100
+cat("Se tomó la decisión correcta", 100-porc_rechazado, "% de las veces")
+```
+
+Al estar haciendo un test de nivel 0.05, esperabamos equivocarnos un 5% de las veces.
