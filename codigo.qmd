@@ -215,7 +215,7 @@ datos_sim <- rnorm(n = 200, mean = media_hist, sd = sqrt(var_hist))
 # Calculamos T observado
 x_raya_obs <- mean(datos_sim)
 t_obs <- (x_raya_obs - media_hist) / sqrt(var_hist/200)
-cat("Estadístico T observado:", t_obs)
+cat("Estadístico T observado de los datos simulados:", t_obs)
 ```
 
 Región de Rechazo de nivel 0.05 era:
@@ -248,3 +248,47 @@ cat("Se tomó la decisión correcta", 100-porc_rechazado, "% de las veces")
 ```
 
 Al estar haciendo un test de nivel 0.05, esperabamos equivocarnos un 5% de las veces.
+
+## Ejercicio 6
+
+### 6.a
+
+$$
+\mathbb{P}(T \ge T_{obs}\space|\space H_0\space es\space V) =\\
+\mathbb{P}(Z \ge T_{obs}) =
+\mathbb{P}(Z \ge 1.903) = 1 -\mathbb{P}(Z < 1.903)
+$$
+
+```{r}
+1- pnorm(q = 1.962522, mean = 0, sd = 1)
+```
+
+Así $p\text-valor=0.02485$ con $Z\sim\mathcal{N}(0,1)$
+
+### 6.b
+
+El p-valor obtenido está entre los dos valores en los cuales pasábamos de "no rechazar h0" a "sí rechazar h0".
+
+Esto tiene sentido ya que el p-valor es el menor nivel de significancia para el cuál rechazamos h0, por lo que en los niveles menores a el p-valor no rechazaremos, y en los mayores sí.
+
+## Ejercicio 7
+
+### 7.a
+
+$$
+H_0: \text{Los datos del play-delay provienen de una distribución normal } \\vs \\\space\space H_1: \text{Los datos del play-delay NO provienen de una distribución normal }
+$$
+
+### 7.b
+
+```{r}
+shapiro.test(datos_historicos)
+shapiro.test(datos_nueva_version)
+
+```
+
+El p-valor de los datos históricos es 0.6934
+
+El p-valor de los datos nuevos es 0.867
+
+En ambos casos NO rechazaríamos H0 a nivel 0.05. Por lo que podemos decir con confianza 95% que los datos provienen de una distribución normal.
