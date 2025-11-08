@@ -1,6 +1,6 @@
 ## Ejercicio 1
 
-1.a
+### 1.a
 
 Media y varianza de datos históricos
 
@@ -14,7 +14,7 @@ cat("\nVarianza histórica (muestral): ", var_hist)
 
 ```
 
-1.b **REVISAR BINES**
+### 1.b
 
 ```{r}
 hist(datos_historicos, 
@@ -26,6 +26,8 @@ x <- seq(min(datos_historicos), max(datos_historicos))
 y <- dnorm(x, mean = media_hist, sd = sqrt(var_hist))
 lines(x, y, lwd = 2, col = "red")
 ```
+
+Si, parecen distribuirse de forma normal.
 
 ## Ejercicio 2 (EN SLIDE AGREGAR DATOS DE VARIABLES)
 
@@ -49,7 +51,7 @@ $$
 H_0: \mu\space{=}\space{\mu_0} \space\space vs \space\space H_1: \mu\space{>}\space{\mu_0} 
 $$
 
-H0: El el play delay de la versión actualizada es menor o igual al de la versión anterior.
+H0: El el play delay de la versión actualizada es igual al de la versión anterior.
 
 H1: El play delay de la versión actualizada es mayor al de la versión anterior.
 
@@ -267,9 +269,9 @@ Así $p\text-valor=0.02485$ con $Z\sim\mathcal{N}(0,1)$
 
 ### 6.b
 
-El p-valor obtenido está entre los dos valores en los cuales pasábamos de "no rechazar h0" a "sí rechazar h0".
+En el inciso 4.d calculamos, para los alfas dados, si rechazábamos o no h0. En el 6.a calculamos el p-valor, que es precisamente el menor nivel de signifcancia para el que se rechaza h0.
 
-Esto tiene sentido ya que el p-valor es el menor nivel de significancia para el cuál rechazamos h0, por lo que en los niveles menores a el p-valor no rechazaremos, y en los mayores sí.
+Tiene sentido entonces que en los niveles menores al p-valor hayamos decidido "no rechazar h0", y en los mayores "sí rechazar h0".
 
 ## Ejercicio 7
 
@@ -291,4 +293,4 @@ El p-valor de los datos históricos es 0.6934
 
 El p-valor de los datos nuevos es 0.867
 
-En ambos casos NO rechazaríamos H0 a nivel 0.05. Por lo que podemos decir con confianza 95% que los datos provienen de una distribución normal.
+En ambos casos NO rechazaríamos H0 a nivel 0.05. Por lo que podemos decir con confianza 0.95 que los datos provienen de una distribución normal.
