@@ -29,7 +29,7 @@ lines(x, y, lwd = 2, col = "red")
 
 Si, parecen distribuirse de forma normal.
 
-## Ejercicio 2 (EN SLIDE AGREGAR DATOS DE VARIABLES)
+## Ejercicio 2
 
 Tomamos como estimador de mu el promedio de las x:
 
@@ -87,7 +87,7 @@ $$
 \mathcal{R}=\{T>1.645\}
 $$
 
-## Ejercicio 4 (preguntar si está bien formulado)
+## Ejercicio 4
 
 ### 4.a
 
