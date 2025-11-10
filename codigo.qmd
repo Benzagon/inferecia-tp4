@@ -269,7 +269,7 @@ Así $p\text-valor=0.02485$ con $Z\sim\mathcal{N}(0,1)$
 
 ### 6.b
 
-En el inciso 4.d calculamos, para los alfas dados, si rechazábamos o no h0. En el 6.a calculamos el p-valor, que es precisamente el menor nivel de signifcancia para el que se rechaza h0.
+En el inciso 4.d calculamos, para los alfas dados, si rechazábamos o no h0. En el 6.a calculamos el p-valor, que es precisamente el menor nivel de significancia para el que se rechaza h0.
 
 Tiene sentido entonces que en los niveles menores al p-valor hayamos decidido "no rechazar h0", y en los mayores "sí rechazar h0".
 
